@@ -1,0 +1,25 @@
+{
+  "name": "split-it",
+  "version": "1.0.0",
+  "description": "Split-It — Smart expense splitting web app with multi-mode splits, greedy debt minimization, Chart.js analytics, and group payment QR sharing.",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build",
+    "build:client": "npm --prefix client run build",
+    "test": "node --test tests"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
