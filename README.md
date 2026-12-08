@@ -35,34 +35,4 @@ npm start
 Open `http://localhost:5000`.
 If `DATABASE_URL` is not set, Split-It automatically runs an embedded PostgreSQL instance (`PGlite`) in `./data/pglite` and seeds 4 demo accounts (`alex@splitit.app` / `demo1234`, etc.) with sample groups and QR codes.
 
-### Development Mode (Hot Reload)
 
-Terminal 1 (Backend on port 5000):
-```bash
-npm run dev
-```
-Terminal 2 (React Vite dev server on port 5173):
-```bash
-npm --prefix client run dev
-```
-
-## Deploying 100% Free (Neon PostgreSQL + Render)
-
-1. Push this repository to GitHub.
-2. Create a free PostgreSQL database at [neon.tech](https://neon.tech) (never expires) and copy its `DATABASE_URL` connection string.
-3. On [render.com](https://render.com), click **New + → Blueprint** (uses `render.yaml`) or **New + → Web Service** (Free plan):
-   - **Build Command**: `npm install && npm run build`
-   - **Start Command**: `npm start`
-   - **Environment Variables**:
-     - `NODE_ENV=production`
-     - `DATABASE_URL=<your-neon-connection-string>`
-     - `PG_SSL=true`
-     - `JWT_SECRET=<strong-random-string>`
-     - `SEED_DEMO=true` (optional; set `false` for an empty database)
-4. On startup, `server/db/schema.sql` runs automatically to initialize all tables in PostgreSQL.
-
-## Running Tests
-
-```bash
-npm test
-```
